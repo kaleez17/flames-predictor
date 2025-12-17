@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLAMES Result</title>
+  <meta name="description" content="FLAMES result page with animations and life lines." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="animLayer" class="anim-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">FL</div>
+        <div>
+          <div class="brand-title">FLAMES Result</div>
+          <div class="brand-sub">Your outcome and life lines</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html">Play again</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="card result-card">
+      <div id="resultLetter" class="result-letter">—</div>
+      <div id="resultTitle" class="result-title" style="margin-top:8px"></div>
+
+      <div style="margin-top:18px;max-width:760px;margin-left:auto;margin-right:auto">
+        <div id="lifeLines" class="life-lines"></div>
+      </div>
+
+      <div style="margin-top:22px">
+        <a class="btn" href="index.html">Try another pair</a>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Kaleswaran Irulaiya — FLAMES Project
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+  <script>
+    (function(){
+      function getParam(name){
+        const params = new URLSearchParams(window.location.search);
+        return params.get(name);
+      }
+      const letter = (getParam('res') || '').toUpperCase();
+      if(!letter || !['F','L','A','M','E','S'].includes(letter)){
+        window.location.href = 'index.html';
+        return;
+      }
+
+      function waitForData(){
+        if(typeof LIFE_LINES !== 'undefined' && typeof LETTER_TITLE !== 'undefined' && typeof triggerAnimation === 'function'){
+          render(letter);
+        } else {
+          setTimeout(waitForData, 50);
+        }
+      }
+      function render(letter){
+        const resultLetterEl = document.getElementById('resultLetter');
+        const resultTitleEl = document.getElementById('resultTitle');
+        const lifeLinesEl = document.getElementById('lifeLines');
+        resultLetterEl.textContent = letter;
+        resultTitleEl.textContent = LETTER_TITLE[letter] || '';
+        const pool = LIFE_LINES[letter] || [];
+        const chosen = [];
+        const copy = pool.slice();
+        while(chosen.length < Math.min(6, copy.length)){
+          const r = Math.floor(Math.random() * copy.length);
+          chosen.push(copy.splice(r,1)[0]);
+        }
+        lifeLinesEl.innerHTML = '';
+        chosen.forEach(text => {
+          const div = document.createElement('div');
+          div.className = 'line';
+          div.textContent = text;
+          lifeLinesEl.appendChild(div);
+        });
+        triggerAnimation(letter);
+      }
+      waitForData();
+    })();
+  </script>
+</body>
+</html>

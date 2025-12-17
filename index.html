@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>FLAMES Predictor — Kaleswaran Irulaiya</title>
+  <meta name="description" content="FLAMES Predictor with animated results and life lines. Built by Kaleswaran Irulaiya." />
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div id="animLayer" class="anim-layer" aria-hidden="true"></div>
+
+  <header>
+    <div class="container nav">
+      <div class="brand">
+        <div class="logo">FL</div>
+        <div>
+          <div class="brand-title">FLAMES Predictor</div>
+          <div class="brand-sub">Playful relationship predictor by Kaleswaran Irulaiya</div>
+        </div>
+      </div>
+      <nav>
+        <ul>
+          <li><a href="index.html#home">Home</a></li>
+          <li><a href="index.html#play">Play</a></li>
+          <li><a href="index.html#about">About</a></li>
+          <li><a href="contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-left">
+        <h1>Discover your FLAMES connection</h1>
+        <p class="tag">Friendship, Love, Affection, Marriage, Enemy, Sibling — find out what the letters say with style</p>
+        <div class="hero-cta">
+          <button class="btn" id="playNow">Play Now</button>
+          <button class="btn secondary" id="themeToggle">Toggle Theme</button>
+        </div>
+        <div class="tip">Tip: Use full names for more playful results</div>
+      </div>
+
+      <!-- Calculator Card -->
+      <aside class="card">
+        <div class="card-head">
+          <div class="card-title">FLAMES Calculator</div>
+          <div class="card-sub">Instant result with animated reveal</div>
+        </div>
+
+        <div id="play" class="calc">
+          <div class="inputs">
+            <input id="name1" placeholder="Enter name 1" aria-label="Name 1" />
+            <input id="name2" placeholder="Enter name 2" aria-label="Name 2" />
+          </div>
+          <div class="actions">
+            <button class="btn" id="calcBtn">Calculate FLAMES</button>
+            <button class="btn secondary" id="clearBtn">Clear</button>
+          </div>
+          <div class="small">Result will open on a dedicated page with animations and life lines</div>
+        </div>
+      </aside>
+    </section>
+
+    <!-- About -->
+    <section id="about" class="about card">
+      <div class="left">
+        <h2>About FLAMES Predictor</h2>
+        <p class="muted">FLAMES is a playful counting game that predicts a relationship label between two names. This project reimagines the classic game with modern UI, animations, and curated life lines for each outcome.</p>
+        <ul class="muted-list">
+          <li>Pure front‑end: HTML, CSS, JavaScript</li>
+          <li>Dedicated result page per outcome (single result template)</li>
+          <li>4–6 curated life lines per outcome and animated reveal</li>
+        </ul>
+      </div>
+      <div class="right">
+        <div class="card info-card">
+          <div class="info-title">How it works</div>
+          <div class="muted">1. Enter two names. 2. The algorithm removes common letters and counts remaining letters. 3. The count is used to cycle through FLAMES and determine the final letter. 4. The site redirects to a result page that shows life lines and animations.</div>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      © 2025 Kaleswaran Irulaiya — FLAMES Project
+    </footer>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

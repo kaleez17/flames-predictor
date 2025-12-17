@@ -1,0 +1,176 @@
+:root{
+  --bg:#0f1115;
+  --card:#0f1720;
+  --muted:#9aa4b2;
+  --accent:#ff6b81;
+  --accent-2:#7be4ff;
+  --glass: rgba(255,255,255,0.04);
+  --glass-2: rgba(255,255,255,0.02);
+  --glass-3: rgba(255,255,255,0.06);
+  --success:#7efc8d;
+  --danger:#ff6b6b;
+  --font-sans: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%}
+body{
+  font-family:var(--font-sans);
+  background:linear-gradient(180deg,#071021 0%, #0f1720 100%);
+  color:#e6eef6;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  padding-bottom:60px;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* Layout */
+.container{max-width:1100px;margin:0 auto;padding:28px}
+header{position:sticky;top:0;z-index:40;background:linear-gradient(180deg, rgba(10,12,16,0.6), rgba(10,12,16,0.2));backdrop-filter: blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.brand{display:flex;gap:12px;align-items:center}
+.logo{
+  width:48px;height:48px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#ffb86b);
+  display:flex;align-items:center;justify-content:center;font-weight:700;color:#071021;font-size:18px;box-shadow:0 6px 18px rgba(0,0,0,0.5)
+}
+.brand-title{font-weight:800}
+.brand-sub{font-size:12px;color:var(--muted)}
+nav ul{display:flex;gap:18px;list-style:none}
+nav a{padding:8px 12px;border-radius:8px;color:var(--muted);font-weight:600}
+nav a:hover{color:var(--accent-2);background:var(--glass-3)}
+
+/* Hero */
+.hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 0}
+.hero-left h1{font-size:36px;line-height:1.05;margin-bottom:12px}
+.tag{color:var(--muted);margin-bottom:18px}
+.hero-cta{display:flex;gap:12px;align-items:center}
+.btn{background:linear-gradient(90deg,var(--accent),#ff9aa2);padding:12px 18px;border-radius:12px;color:#071021;font-weight:700;border:none;cursor:pointer;box-shadow:0 8px 30px rgba(255,107,129,0.12)}
+.btn.secondary{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--muted);font-weight:600}
+.tip{margin-top:18px;color:var(--muted);font-size:14px}
+
+/* Card / Calculator */
+.card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03);box-shadow:0 10px 30px rgba(2,6,23,0.6)}
+.calc{display:flex;flex-direction:column;gap:12px}
+.inputs{display:flex;gap:10px}
+.inputs input{flex:1;padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.small{font-size:13px;color:var(--muted)}
+.result-wrap{margin-top:12px;min-height:160px;display:flex;flex-direction:column;gap:12px;align-items:center;justify-content:center}
+.result-letter{font-size:72px;font-weight:900;letter-spacing:6px;padding:18px 28px;border-radius:14px;background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border:1px solid rgba(255,255,255,0.03)}
+.result-title{font-weight:700;color:var(--muted)}
+.life-lines{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;width:100%}
+.line{background:linear-gradient(90deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);font-size:14px;color:var(--muted)}
+
+/* About */
+.about{display:flex;gap:18px;align-items:flex-start;padding:28px 0}
+.about .left{flex:1}
+.about .right{width:320px}
+.muted{color:var(--muted)}
+.muted-list{color:var(--muted);list-style:disc;margin-left:18px}
+
+/* Contact Cards */
+.contacts{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.contact-card{perspective:1000px;height:120px}
+.contact-inner{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.9,.3,1)}
+.contact-card:hover .contact-inner{transform:rotateY(180deg)}
+.contact-front,.contact-back{position:absolute;inset:0;border-radius:12px;padding:14px;backface-visibility:hidden;display:flex;flex-direction:column;justify-content:center;gap:8px;border:1px solid rgba(255,255,255,0.03)}
+.contact-front{background:linear-gradient(135deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01))}
+.contact-back{transform:rotateY(180deg);background:linear-gradient(135deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02))}
+.contact-icon{width:44px;height:44px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-weight:800;color:#071021}
+.contact-email{background:linear-gradient(90deg,#7be4ff,#7b9bff)}
+.contact-phone{background:linear-gradient(90deg,#7efc8d,#3be78a)}
+.contact-ig{background:linear-gradient(90deg,#ff9aa2,#ff6b81)}
+.contact-row{display:flex;gap:12px;align-items:center}
+.contact-head{font-weight:800}
+.contact-cta{margin-top:8px}
+
+/* Contact form */
+.contact-form{margin-top:18px}
+.form-head{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.form-grid{margin-top:12px;display:grid;gap:10px}
+.form-grid input,.form-grid textarea{padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+.form-actions{display:flex;gap:8px}
+
+/* Footer */
+footer{margin-top:40px;padding:18px 0;color:var(--muted);text-align:center;border-top:1px solid rgba(255,255,255,0.02)}
+
+/* Animations: canvas sits behind everything in anim-layer */
+.anim-layer{position:fixed;inset:0;pointer-events:none;z-index:30;overflow:hidden}
+.anim-canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+
+/* SVG helper styles for handshake/rings/bolt */
+.svg-anim{width:220px;height:220px;display:block}
+.stroke-draw{stroke:#7be4ff;stroke-width:2.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ring-svg{width:260px;height:260px}
+.bolt-svg{width:80px;height:160px}
+
+/* small helpers */
+.fade-in{animation:fadeIn .6s ease both}
+@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+
+/* Result card small tweaks */
+.result-card{display:flex;flex-direction:column;align-items:center;gap:12px;padding:36px}
+
+/* Responsive */
+@media (max-width:980px){
+  .hero{grid-template-columns:1fr;gap:18px}
+  .about{flex-direction:column}
+  .contacts{grid-template-columns:repeat(1,1fr)}
+  .life-lines{grid-template-columns:1fr}
+}
+/* Life line entrance and micro animations */
+.line {
+  transform-origin: left center;
+  transform: translateY(12px) scale(0.98);
+  opacity: 0;
+  transition: transform .6s cubic-bezier(.2,.9,.3,1), opacity .6s ease, box-shadow .35s ease;
+  will-change: transform, opacity;
+  position: relative;
+  overflow: visible;
+}
+
+/* small floating heart that appears near each line */
+.line::after{
+  content: "";
+  position: absolute;
+  right: 12px;
+  top: 8px;
+  width: 14px;
+  height: 14px;
+  opacity: 0;
+  transform: translateY(6px) scale(0.8) rotate(-10deg);
+  background: radial-gradient(circle at 30% 30%, #ff9aa2, #ff6b81);
+  clip-path: path('M10 30 C 10 20 0 12 6 6 C 12 0 20 6 20 6 C 26 12 16 20 16 30 Z');
+  transition: opacity .45s ease, transform .6s cubic-bezier(.2,.9,.3,1);
+  pointer-events: none;
+}
+
+/* active state applied by JS */
+.line.show {
+  transform: translateY(0) scale(1);
+  opacity: 1;
+  box-shadow: 0 8px 20px rgba(0,0,0,0.18);
+}
+.line.show::after{
+  opacity: 0.95;
+  transform: translateY(-18px) scale(1) rotate(0deg);
+}
+
+/* subtle pulse for each line after reveal */
+@keyframes linePulse {
+  0% { transform: translateY(0) scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+  50% { transform: translateY(-2px) scale(1.01); box-shadow: 0 14px 30px rgba(0,0,0,0.22); }
+  100% { transform: translateY(0) scale(1); box-shadow: 0 8px 20px rgba(0,0,0,0.18); }
+}
+.line.pulse {
+  animation: linePulse 2200ms ease-in-out infinite;
+}
+
+/* full page heart storm helper (optional overlay) */
+.heart-storm {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 45;
+  overflow: hidden;
+}
